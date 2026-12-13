@@ -2,13 +2,16 @@ package tn.esprit.autoloc.web.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
 import tn.esprit.autoloc.web.dto.VehiculeRequestDTO;
 import tn.esprit.autoloc.web.dto.VehiculeResponseDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -56,5 +59,14 @@ public class VehiculeController {
             @RequestParam String description,
             @RequestParam String immatriculation) {
         return service.affecterMaintenanceAvehicule(description, immatriculation);
+    }
+
+    @GetMapping("/disponibles")
+    public List<VehiculeResponseDTO> findVehiculesDisponibles(
+            @RequestParam String ville,
+            @RequestParam CategorieVehicule categorie,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return service.findVehiculesDisponibles(ville, categorie, dateDebut, dateFin);
     }
 }

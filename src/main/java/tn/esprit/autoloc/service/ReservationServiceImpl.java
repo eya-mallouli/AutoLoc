@@ -18,6 +18,7 @@ import tn.esprit.autoloc.web.dto.ReservationWithContratRequestDTO;
 import tn.esprit.autoloc.web.mapper.ContratMapper;
 import tn.esprit.autoloc.web.mapper.ReservationMapper;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -92,6 +93,17 @@ public class ReservationServiceImpl implements IReservationService {
         contratRepository.save(contrat);
 
         return mapper.toResponse(savedReservation);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDTO> findByClientAndVehiculeAndDateFinBetween(
+            Long clientId, Long vehiculeId, LocalDate dateDebut, LocalDate dateFin) {
+        return repository.findByClientIdClientAndVehiculeIdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+                        clientId, vehiculeId, dateDebut, dateFin)
+                .stream()
+                .map(mapper::toResponse)
+                .toList();
     }
 
     private Reservation getOrThrow(Long id) {

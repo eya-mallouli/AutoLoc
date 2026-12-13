@@ -14,6 +14,9 @@ public interface IContratRepository extends JpaRepository<Contrat, Long> {
 
     Optional<Contrat> findByDateSignature(LocalDate dateSignature);
 
+    List<Contrat> findByReservationClientNomIgnoreCaseAndReservationClientPrenomIgnoreCase(
+            String nom, String prenom);
+
     @Query("""
             SELECT c FROM Contrat c
             JOIN FETCH c.reservation r

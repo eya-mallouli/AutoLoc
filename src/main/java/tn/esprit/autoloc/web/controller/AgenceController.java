@@ -6,9 +6,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.service.IAgenceService;
+import tn.esprit.autoloc.web.dto.AgenceChiffreAffairesDTO;
 import tn.esprit.autoloc.web.dto.AgenceRequestDTO;
 import tn.esprit.autoloc.web.dto.AgenceResponseDTO;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -42,5 +44,15 @@ public class AgenceController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/contrat-montant-superieur")
+    public List<AgenceResponseDTO> getAgencesByContratMontantGreaterThan(@RequestParam BigDecimal montant) {
+        return service.findByContratMontantTotalGreaterThan(montant);
+    }
+
+    @GetMapping("/chiffre-affaires")
+    public List<AgenceChiffreAffairesDTO> getChiffreAffairesParAgence() {
+        return service.getChiffreAffairesParAgence();
     }
 }

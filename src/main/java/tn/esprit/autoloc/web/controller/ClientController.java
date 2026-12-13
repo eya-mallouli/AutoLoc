@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.service.IClientService;
 import tn.esprit.autoloc.web.dto.ClientRequestDTO;
 import tn.esprit.autoloc.web.dto.ClientResponseDTO;
+import tn.esprit.autoloc.web.dto.ClientTopReservationsDTO;
 
 import java.util.List;
 
@@ -42,5 +43,10 @@ public class ClientController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/top5")
+    public List<ClientTopReservationsDTO> getTop5ClientsParReservations() {
+        return service.findTop5ClientsParReservations();
     }
 }

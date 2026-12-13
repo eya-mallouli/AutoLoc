@@ -2,6 +2,7 @@ package tn.esprit.autoloc.web.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -10,6 +11,7 @@ import tn.esprit.autoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.autoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.web.dto.ReservationWithContratRequestDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -57,5 +59,14 @@ public class ReservationController {
     public ResponseEntity<ReservationResponseDTO> creerReservationEtContratAssocie(
             @Valid @RequestBody ReservationWithContratRequestDTO requestDTO) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.creerReservationEtContratAssocie(requestDTO));
+    }
+
+    @GetMapping("/recherche")
+    public List<ReservationResponseDTO> findByClientAndVehiculeAndDateFinBetween(
+            @RequestParam Long clientId,
+            @RequestParam Long vehiculeId,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return service.findByClientAndVehiculeAndDateFinBetween(clientId, vehiculeId, dateDebut, dateFin);
     }
 }

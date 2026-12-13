@@ -53,4 +53,16 @@ public class ContratController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
         return service.affecterContratAReservation(dateSignature, dateDebut, dateFin);
     }
+
+    @GetMapping("/client")
+    public List<ContratResponseDTO> getByClientNomAndPrenom(
+            @RequestParam String nom,
+            @RequestParam String prenom) {
+        return service.findByClientNomAndPrenom(nom, prenom);
+    }
+
+    @GetMapping("/echeance")
+    public List<ContratResponseDTO> getContratsExpirantSousNHeures(@RequestParam long heures) {
+        return service.findContratsExpirantSousNHeures(heures);
+    }
 }
